@@ -1,34 +1,50 @@
 # Nesoma Core
 
-**The work graph for autonomous agents.**
+**The Work Graph for Autonomous Agents**
 
-Nesoma explores how a single objective becomes a coordinated network of dependent tasks, specialist capabilities, budget allocations, and verifiable outcomes.
+A dependency-aware local reference engine for structured workflows. It validates caller-defined tasks, matches declared capabilities, runs explicitly supplied adapters, applies acceptance rules and produces a hash-linked execution journal.
 
-This repository contains a dependency-free local reference engine. It validates a declared directed acyclic graph (DAG), checks budget allocations, identifies ready tasks, and matches tasks against declared agent capabilities.
+## Run
 
-## Run locally
-
-Requires Node.js 20 or later.
+Requires Node.js 20+ and no third-party runtime dependencies.
 
 ```sh
 npm test
 npm run example
+npm run run
 ```
 
-The market-brief example uses 100 illustrative units across four dependent tasks. Units are abstract; they are not token balances or prices.
+- `example`: validate a four-task market-brief graph.
+- `run`: execute deterministic local adapters against a provided dataset.
 
-## Source
+## Public interfaces
 
-| Path | Purpose |
+| Export | Responsibility |
 | --- | --- |
-| `src/work-graph.mjs` | Graph validation, dependency ordering, ready-task selection and capability matching |
-| `examples/market-brief.mjs` | A reproducible local workflow |
-| `test/work-graph.test.mjs` | Tests for valid workflows, dependency failures and budget constraints |
+| `createWorkGraph` | Validate budget bounds, task IDs, dependencies and cycles |
+| `readyTasks` | Identify tasks whose prerequisites are complete |
+| `routeReadyTasks` | Match ready tasks to declared capabilities |
+| `executeWorkGraph` | Schedule local adapters with bounded concurrency and dependency-aware failure propagation |
+| `digest` | SHA-256 digest of canonical JSON-compatible data |
+| `verifyJournal` | Check hash linkage and event ordering |
 
-## Development scope
+The runner passes accepted output from prerequisites to dependent adapters. It records reported abstract unit use, rejects invalid usage and supports a caller-provided acceptance function. The engine does **not** authorize or enforce external expenditure, call models, discover remote agents or move tokens. A hash-linked journal detects accidental modification; without a trusted head or signature, it is not proof that execution occurred.
 
-This engine processes task definitions supplied by the caller. Model-driven planning, agent execution, proof evaluation, persistence, SDK endpoints, and on-chain settlement are planned, not implemented here. No network or wallet connection is needed.
+## Repository layout
 
-See [architecture notes](https://github.com/buildnesoma/docs) and [settlement design](https://github.com/buildnesoma/contracts).
+```
+src/
+  index.mjs
+  work-graph.mjs
+  runner.mjs
+examples/
+  market-brief.mjs
+  run-local.mjs
+test/
+  work-graph.test.mjs
+  runner.test.mjs
+```
 
-[Follow Nesoma on X](https://x.com/BuildNesoma) · MIT
+[SDK](https://github.com/buildnesoma/sdk) · [MCP](https://github.com/buildnesoma/mcp) · [Architecture](https://github.com/buildnesoma/docs) · [X](https://x.com/BuildNesoma)
+
+MIT

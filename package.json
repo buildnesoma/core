@@ -1,14 +1,17 @@
 {
   "name": "@nesoma/work-graph",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Local reference implementation of Nesoma's work graph.",
-  "exports": "./src/work-graph.mjs",
+  "exports": "./src/index.mjs",
   "scripts": {
     "test": "node --test",
-    "example": "node examples/market-brief.mjs"
+    "example": "node examples/market-brief.mjs",
+    "run": "node examples/run-local.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT"
 }
